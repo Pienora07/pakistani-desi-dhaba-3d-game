@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta name="google-site-verification" content="Uvd0VP9Th_2IgA0jw_imPyWnw1KR5QyGBQUWGX0YHwI" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Pakistani Desi Dhaba 3D – Cooking & Restaurant Simulator Game</title>
+    <meta name="description" content="Play Pakistani Desi Dhaba 3D, a fun 3D Pakistani street-food cooking and restaurant simulator. Prepare chai, samosas, biryani and more, serve funny talking customers, earn rupees and upgrade your dhaba!" />
+    <meta name="keywords" content="Pakistani Desi Dhaba 3D, Pakistani cooking game, dhaba simulator, restaurant simulator, 3D cooking game, desi food game, chai game, biryani game, street food game, Urdu game, Pakistan game" />
+    <meta name="author" content="Rana Saqib Rajput" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#2a0c46" />
+    <meta name="application-name" content="Pakistani Desi Dhaba 3D" />
+
+    <!-- Game icon / browser tab favicon -->
+    <link rel="icon" href="https://i.postimg.cc/KcdYJ0Qg/Gemini-Generated-Image-gkzyx4gkzyx4gkzy.jpg" type="image/jpeg" />
+    <link rel="shortcut icon" href="https://i.postimg.cc/KcdYJ0Qg/Gemini-Generated-Image-gkzyx4gkzyx4gkzy.jpg" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="https://i.postimg.cc/KcdYJ0Qg/Gemini-Generated-Image-gkzyx4gkzyx4gkzy.jpg" />
+
+    <!-- Social sharing preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pakistani Desi Dhaba 3D" />
+    <meta property="og:title" content="Pakistani Desi Dhaba 3D – Cooking & Restaurant Simulator" />
+    <meta property="og:description" content="Run your own Pakistani roadside dhaba! Cook desi food, serve hilarious talking customers, earn cash and upgrade your 3D restaurant." />
+    <meta property="og:image" content="https://i.postimg.cc/KcdYJ0Qg/Gemini-Generated-Image-gkzyx4gkzyx4gkzy.jpg" />
+    <meta property="og:image:alt" content="Pakistani Desi Dhaba 3D game icon" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pakistani Desi Dhaba 3D – Cooking Game" />
+    <meta name="twitter:description" content="Cook Pakistani street food, serve funny customers and build your dhaba in this 3D simulator game." />
+    <meta name="twitter:image" content="https://i.postimg.cc/KcdYJ0Qg/Gemini-Generated-Image-gkzyx4gkzyx4gkzy.jpg" />
+
+    <!-- Search engines: structured game information -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Pakistani Desi Dhaba 3D",
+      "alternateName": "Pakistani Desi Dhaba & Cafe 3D Cooking Game",
+      "description": "A 3D Pakistani street-food cooking and restaurant simulator featuring Urdu-speaking customers, desi dishes, daily earning goals and dhaba upgrades.",
+      "genre": ["Simulation", "Cooking", "Restaurant Management"],
+      "gamePlatform": ["Web Browser", "Mobile Web Browser", "Desktop Web Browser"],
+      "inLanguage": ["ur", "en"],
+      "author": { "@type": "Person", "name": "Rana Saqib Rajput" },
+      "image": "https://i.postimg.cc/KcdYJ0Qg/Gemini-Generated-Image-gkzyx4gkzyx4gkzy.jpg"
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Fredoka:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at top, #2a0c46 0%, #140724 60%, #0b0414 100%);
+            color: #ffffff;
+            font-family: 'Fredoka', 'Noto Nastaliq Urdu', sans-serif;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        #three-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+            touch-action: none;
+        }
+        #anchors-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+        .urdu-font {
+            font-family: 'Noto Nastaliq Urdu', 'Gulzar', serif;
+            direction: rtl;
+            line-height: 1.75;
+        }
+        .truck-art-border {
+            border: 3px solid #ff0055;
+            box-shadow: 0 0 24px rgba(255, 0, 85, 0.55), inset 0 0 14px rgba(255, 234, 0, 0.25);
+            background: linear-gradient(150deg, rgba(38, 7, 52, 0.98) 0%, rgba(62, 10, 66, 0.98) 100%);
+        }
+        .neon-title {
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7), 0 0 18px rgba(255, 0, 85, 0.85), 0 0 28px rgba(255, 153, 0, 0.65);
+        }
+        .counter-hud {
+            background: linear-gradient(180deg, rgba(52, 24, 9, 0.92) 0%, rgba(24, 11, 4, 0.98) 100%);
+            backdrop-filter: blur(8px);
+            border-top: 3px solid #f59e0b;
+        }
+        .patience-bar {
+            transition: width 0.2s linear, background-color 0.3s;
+        }
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .bounce-anim {
+            animation: bounce-subtle 1.5s infinite ease-in-out;
+        }
+        @keyframes steam {
+            0% { transform: translateY(0) scaleX(1); opacity: 0.85; }
+            100% { transform: translateY(-20px) scaleX(1.35); opacity: 0; }
+        }
+        .steam-effect {
+            animation: steam 1.4s infinite linear;
+        }
+        @keyframes sizzle {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.07) rotate(2deg); }
+            100% { transform: scale(1); }
+        }
+        .sizzle-anim {
+            animation: sizzle 0.28s infinite ease-in-out;
+        }
+        @keyframes bubble-pop {
+            0% { transform: scale(0.85); opacity: 0; }
+            80% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .bubble-active {
+            animation: bubble-pop 0.22s ease-out forwards;
+            box-shadow: 0 0 22px rgba(251, 191, 36, 0.85), 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
+        @keyframes speaker-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+        .wave-speaking {
+            display: inline-block;
+            animation: speaker-pulse 0.55s infinite ease-in-out;
+        }
+        .modal-bg {
+            background: rgba(8, 4, 18, 0.88);
+            backdrop-filter: blur(8px);
+        }
+        .action-btn {
+            touch-action: manipulation;
+            pointer-events: auto;
+            position: relative;
+            z-index: 2;
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(20, 10, 35, 0.5); }
+        ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 4px; }
+    </style>
+</head>
+<body class="overflow-hidden relative">
+
+    <!-- FULL-SCREEN 3D THREE.JS CANVAS -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- 2D FLOATING ANCHORS LAYER (Projected from 3D Customer Heads or Fallback Row) -->
+    <div id="anchors-layer" aria-hidden="true">
+        <!-- Customer 0 Anchor -->
+        <div id="anchor-0" class="hidden absolute left-0 top-0 -translate-x-1/2 -translate-y-full flex flex-col items-center" style="will-change: transform;">
+            <div id="bubble-0" class="hidden mb-1 bg-white/95 text-slate-900 border-2 border-amber-500 rounded-2xl p-1.5 sm:p-2 shadow-2xl w-40 sm:w-56 text-center relative">
+                <div class="flex items-center justify-between text-[9px] font-black text-amber-700 uppercase mb-0.5 px-1">
+                    <span id="speaker-name-0">Customer</span>
+                    <span id="speaker-wave-0">💬</span>
+                </div>
+                <p id="dialogue-urdu-0" class="urdu-font text-[11px] sm:text-sm font-bold leading-tight text-emerald-950 mb-0.5"></p>
+                <p id="dialogue-0" class="text-[9px] sm:text-[11px] font-semibold leading-tight text-slate-700 border-t border-slate-200 pt-0.5"></p>
+                <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-t-8 border-t-white"></div>
+            </div>
+            <div id="order-container-0" class="hidden bg-amber-100/95 border-2 border-amber-600 rounded-xl px-1 py-0.5 shadow-xl flex gap-1 items-center mb-1"></div>
+            <div id="patience-container-0" class="hidden w-16 sm:w-24 bg-slate-950/90 rounded-full h-1.5 sm:h-2 p-0.5 border border-amber-400/50 shadow">
+                <div id="patience-bar-0" class="patience-bar bg-emerald-500 h-full rounded-full w-full"></div>
+            </div>
+        </div>
+
+        <!-- Customer 1 Anchor -->
+        <div id="anchor-1" class="hidden absolute left-0 top-0 -translate-x-1/2 -translate-y-full flex flex-col items-center" style="will-change: transform;">
+            <div id="bubble-1" class="hidden mb-1 bg-white/95 text-slate-900 border-2 border-amber-500 rounded-2xl p-1.5 sm:p-2 shadow-2xl w-40 sm:w-56 text-center relative">
+                <div class="flex items-center justify-between text-[9px] font-black text-amber-700 uppercase mb-0.5 px-1">
+                    <span id="speaker-name-1">Customer</span>
+                    <span id="speaker-wave-1">💬</span>
+                </div>
+                <p id="dialogue-urdu-1" class="urdu-font text-[11px] sm:text-sm font-bold leading-tight text-emerald-950 mb-0.5"></p>
+                <p id="dialogue-1" class="text-[9px] sm:text-[11px] font-semibold leading-tight text-slate-700 border-t border-slate-200 pt-0.5"></p>
+                <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-t-8 border-t-white"></div>
+            </div>
+            <div id="order-container-1" class="hidden bg-amber-100/95 border-2 border-amber-600 rounded-xl px-1 py-0.5 shadow-xl flex gap-1 items-center mb-1"></div>
+            <div id="patience-container-1" class="hidden w-16 sm:w-24 bg-slate-950/90 rounded-full h-1.5 sm:h-2 p-0.5 border border-amber-400/50 shadow">
+                <div id="patience-bar-1" class="patience-bar bg-emerald-500 h-full rounded-full w-full"></div>
+            </div>
+        </div>
+
+        <!-- Customer 2 Anchor -->
+        <div id="anchor-2" class="hidden absolute left-0 top-0 -translate-x-1/2 -translate-y-full flex flex-col items-center" style="will-change: transform;">
+            <div id="bubble-2" class="hidden mb-1 bg-white/95 text-slate-900 border-2 border-amber-500 rounded-2xl p-1.5 sm:p-2 shadow-2xl w-40 sm:w-56 text-center relative">
+                <div class="flex items-center justify-between text-[9px] font-black text-amber-700 uppercase mb-0.5 px-1">
+                    <span id="speaker-name-2">Customer</span>
+                    <span id="speaker-wave-2">💬</span>
+                </div>
+                <p id="dialogue-urdu-2" class="urdu-font text-[11px] sm:text-sm font-bold leading-tight text-emerald-950 mb-0.5"></p>
+                <p id="dialogue-2" class="text-[9px] sm:text-[11px] font-semibold leading-tight text-slate-700 border-t border-slate-200 pt-0.5"></p>
+                <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-t-8 border-t-white"></div>
+            </div>
+            <div id="order-container-2" class="hidden bg-amber-100/95 border-2 border-amber-600 rounded-xl px-1 py-0.5 shadow-xl flex gap-1 items-center mb-1"></div>
+            <div id="patience-container-2" class="hidden w-16 sm:w-24 bg-slate-950/90 rounded-full h-1.5 sm:h-2 p-0.5 border border-amber-400/50 shadow">
+                <div id="patience-bar-2" class="patience-bar bg-emerald-500 h-full rounded-full w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP HUD BAR -->
+    <header class="fixed top-0 left-0 right-0 bg-slate-950/85 backdrop-blur-md border-b-2 border-amber-500/80 px-2.5 sm:px-3 py-2 flex items-center justify-between z-20 shadow-lg">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm border border-amber-200 shadow">
+                DAY <span id="current-day">1</span>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-700 px-2 py-1 rounded-xl flex items-center gap-1 text-[11px] sm:text-xs">
+                🎯 <span class="text-slate-300 hidden sm:inline">Goal:</span>
+                <span class="font-bold text-amber-400">Rs.<span id="day-earned">0</span>/<span id="target-earning">300</span></span>
+            </div>
+        </div>
+
+        <div class="flex items-center bg-emerald-950/90 border-2 border-emerald-500 px-2.5 sm:px-3 py-1 rounded-2xl shadow-inner">
+            💵 <span class="text-emerald-300 text-xs font-bold mr-1">Rs.</span>
+            <span id="cash-earned" class="text-emerald-400 text-sm sm:text-xl font-black">0</span>
+        </div>
+
+        <div class="flex items-center gap-1 sm:gap-2">
+            <div class="bg-slate-900/90 border border-slate-700 px-2 py-1 rounded-xl flex items-center gap-1 text-xs">
+                ⏱️ <span id="timer" class="font-bold text-rose-400 text-xs sm:text-sm">01:00</span>
+            </div>
+            <button id="cam-btn" type="button" title="Switch 3D Camera Angle" class="action-btn bg-slate-800/95 hover:bg-slate-700 p-2 rounded-xl border border-amber-400/50 transition text-xs sm:text-sm cursor-pointer">🎥</button>
+            <button id="voice-btn" type="button" title="Toggle Customer Voices" class="action-btn bg-slate-800/95 hover:bg-slate-700 p-2 rounded-xl border border-amber-400/50 transition text-xs sm:text-sm cursor-pointer">🗣️</button>
+            <button id="sound-btn" type="button" title="Toggle Sound Effects" class="action-btn bg-slate-800/95 hover:bg-slate-700 text-amber-400 p-2 rounded-xl border border-slate-700 transition text-xs sm:text-sm cursor-pointer">
+                <span id="sound-icon">🔊</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- BOTTOM KITCHEN COUNTER HUD + FOOTER -->
+    <div class="fixed bottom-0 left-0 right-0 z-20 flex flex-col">
+        <div class="counter-hud w-full px-1.5 sm:px-2 pt-1.5 pb-1 shadow-2xl rounded-t-2xl sm:rounded-t-3xl">
+            <div id="counter" class="max-w-5xl mx-auto grid grid-cols-4 gap-1 sm:gap-2 max-h-[28vh] sm:max-h-[32vh] overflow-y-auto"></div>
+        </div>
+        <footer class="w-full bg-slate-950/95 px-2.5 sm:px-3 py-1 text-center text-[10px] sm:text-xs text-amber-400 border-t border-slate-800 flex justify-between items-center">
+            <span class="text-slate-400 truncate">3D Desi Dhaba • Tap Cookware or Customers</span>
+            <span class="font-bold tracking-wide shrink-0 ml-2">By: <span class="text-amber-300 underline">Rana Saqib Rajput</span></span>
+        </footer>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-40 bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl border-2 border-amber-200 shadow-xl text-center max-w-[90vw] pointer-events-none"></div>
+
+    <!-- MODAL 1: START GAME / MAIN MENU -->
+    <div id="start-modal" class="fixed inset-0 modal-bg z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="truck-art-border rounded-3xl p-4 sm:p-6 max-w-md w-full text-center relative shadow-2xl my-auto">
+            <div class="text-3xl sm:text-4xl mb-1">🛺☕🍛</div>
+            <h1 class="text-xl sm:text-3xl font-black text-amber-300 uppercase tracking-wide mb-1 neon-title">
+                Pakistani Desi Dhaba 3D
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mb-3 font-semibold">
+                Real 3D Roadside Dhaba with Talking Pakistani Characters!
+            </p>
+
+            <div class="bg-slate-950/90 rounded-2xl p-3 border border-amber-500/40 text-left mb-4 space-y-1.5 text-xs">
+                <div class="flex items-center gap-1.5 text-amber-300 font-bold">
+                    🔥 How to Play:
+                </div>
+                <p class="text-slate-300">• Tap kettles, karahi & tawa to cook hot desi dishes.</p>
+                <p class="text-slate-300">• Tap ready food slots to serve hungry customers at the counter.</p>
+                <p class="text-slate-300">• Customers speak one by one in Urdu & Roman Urdu with distinct voices! 🗣️</p>
+                <p class="text-slate-300">• Tap any character to hear their dialogue again.</p>
+            </div>
+
+            <button id="start-btn" type="button" class="action-btn w-full py-3.5 px-4 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-black text-base sm:text-lg rounded-2xl shadow-lg border-2 border-yellow-200 hover:brightness-110 active:scale-95 transition cursor-pointer">
+                ▶️ OPEN 3D DHABA
+            </button>
+            <button id="reset-btn" type="button" class="action-btn mt-3 py-1.5 px-3 text-[11px] text-slate-300 hover:text-white underline cursor-pointer">
+                Progress Reset Karo
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: LEVEL COMPLETE / SHOP MODAL -->
+    <div id="shop-modal" class="hidden fixed inset-0 modal-bg z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="truck-art-border rounded-3xl p-4 sm:p-6 max-w-md w-full text-center relative shadow-2xl max-h-[90vh] overflow-y-auto my-auto">
+            <div id="level-result-header" class="mb-3">
+                <div class="text-3xl mb-1">🎉</div>
+                <h2 id="result-title" class="text-xl sm:text-2xl font-black text-amber-300 uppercase">Day Completed!</h2>
+                <p id="result-subtitle" class="text-xs text-slate-300">Shabash! Great job today!</p>
+            </div>
+
+            <div class="bg-slate-950/85 rounded-2xl p-3 border border-amber-500/30 mb-4 flex justify-around items-center">
+                <div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold">Today's Earnings</div>
+                    <div class="text-lg font-black text-emerald-400">Rs.<span id="modal-earnings">0</span></div>
+                </div>
+                <div class="h-8 w-px bg-slate-700"></div>
+                <div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold">Target Goal</div>
+                    <div class="text-lg font-black text-amber-400">Rs.<span id="modal-target">0</span></div>
+                </div>
+            </div>
+
+            <h3 class="text-xs sm:text-sm font-bold text-amber-300 uppercase mb-2 text-left">🏪 Dhaba Dukaan (Upgrades)</h3>
+            <div id="shop-list" class="space-y-2 mb-5"></div>
+
+            <button id="next-day-btn" type="button" class="action-btn w-full py-3.5 px-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black text-base rounded-2xl shadow-lg border border-emerald-300 hover:brightness-110 active:scale-95 transition cursor-pointer">
+                CONTINUE TO NEXT DAY ➡️
+            </button>
+        </div>
+    </div>
+
+    <!-- GAME & 3D THREE.JS ENGINE SCRIPT -->
+    <script>
+        (function() {
+            'use strict';
+
+            const $ = id => document.getElementById(id);
+            const R = arr => arr[Math.floor(Math.random() * arr.length)];
+            const SAVE_KEY = 'pk-dhaba-3d-v3';
+
+            /* Food Items & Stations */
+            const ITEMS = {
+                chai:     { name: 'Doodh Patti',    urdu: 'کڑک چائے',     icon: '☕', tool: '🫖', st: 'Chai Kettle',      price: 50,  cook: 3000, cost: 0,   color: 0xd97706 },
+                samosa:   { name: 'Crispy Samosa',  urdu: 'سموسے',        icon: '🥟', tool: '🍳', st: 'Samosa Karahi',    price: 80,  cook: 4000, cost: 0,   color: 0xf59e0b },
+                lassi:    { name: 'Mango Lassi',    urdu: 'مینگو لسی',    icon: '🥛', tool: '🏺', st: 'Lassi Matka',      price: 100, cook: 1500, cost: 200, color: 0xfde047 },
+                gol:      { name: 'Gol Gappay',     urdu: 'گول گپے',      icon: '🧆', tool: '🥣', st: 'Gol Gappay Stool', price: 90,  cook: 2500, cost: 300, color: 0x84cc16 },
+                bunkabab: { name: 'Bun Kabab',      urdu: 'بن کباب',      icon: '🥙', tool: '🥘', st: 'Bun Kabab Tawa',   price: 120, cook: 5000, cost: 250, need: 'cyl', color: 0xb45309 },
+                paratha:  { name: 'Paratha Roll',   urdu: 'پراٹھا رول',   icon: '🌯', tool: '🫓', st: 'Paratha Tawa',     price: 140, cook: 5000, cost: 400, need: 'cyl', color: 0xeab308 },
+                jalebi:   { name: 'Garam Jalebi',   urdu: 'گرم جلیبی',    icon: '🍥', tool: '🍯', st: 'Jalebi Karahi',    price: 130, cook: 4500, cost: 450, need: 'cyl', color: 0xf97316 },
+                biryani:  { name: 'Sindhi Biryani', urdu: 'سندھی بریانی', icon: '🍛', tool: '🍲', st: 'Biryani Degh',     price: 200, cook: 7000, cost: 700, need: 'cyl', color: 0xea580c }
+            };
+
+            /* Upgrades Equipment */
+            const EQ = {
+                cyl:     { n: 'Gas Cylinder',      i: '🛢️', c: 150, d: 'Required for Tawa & Biryani Degh. Speeds up hot items by 20%!' },
+                kettle:  { n: 'Super Fast Kettle', i: '⚡', c: 150, d: 'Boils Doodh Patti 40% faster!' },
+                chutney: { n: 'Meethi Chutney',    i: '🌶️', c: 200, d: '+Rs.25 extra tip on every Samosa!' },
+                fan:     { n: 'Dhaba Ceiling Fan', i: '🌀', c: 300, d: 'Customers stay patient 25% longer!' },
+                slots:   { n: 'Expanded Counter',  i: '🧺', c: 400, d: '+1 extra holding slot for every station!' }
+            };
+
+            /* Ustad Audio Dialogues */
+            const UST = {
+                start: [
+                    { u: "اوے شاگرد، آج دا ڈھابا کھل گیا!", r: "Oye shagird, aaj ka dhaba khul gaya!" },
+                    { u: "ہاتھ تیز چلا، کسٹمر انتظار میں ہیں!", r: "Haath tez chala, customer intezar mein hain!" }
+                ],
+                clear: [
+                    { u: "واہ استاد واہ! آج دا ٹارگٹ پورا!", r: "Wah ustad wah! Aaj ka target poora!" },
+                    { u: "شاباش شاگرد! تو تو چھپا رستم نکلا!", r: "Shabash shagird! Tu to chhupa rustam nikla!" }
+                ],
+                fail: [
+                    { u: "کوئی بات نہیں بیٹا، کل پھر کوشش کریں گے!", r: "Koi baat nahi beta, kal phir koshish karenge!" }
+                ],
+                unlock: [
+                    { u: "واہ! نیا سامان آ گیا، اب ڈھابا چمکے گا!", r: "Wah! Naya saaman aa gaya, ab dhaba chamkega!" }
+                ],
+                broke: [
+                    { u: "بیٹا جیب خالی ہے، پہلے کمائی کر!", r: "Beta jeb khali hai, pehle kamayi kar!" }
+                ],
+                need: [
+                    { u: "پہلے گیس سلنڈر لاؤ، بغیر گیس کیا پکاؤ گے؟", r: "Pehle gas cylinder lao, bina gas ke kya pakaoge?" }
+                ]
+            };
+
+            /* 6 Distinct Customer Archetypes with Unique Vocal Profiles & Sequential Turn-Taking */
+            const CUSTOMER_TYPES = [
+                {
+                    id: 'chaudhry', name: 'Chaudhry Sahab', v: 0.45, rate: 0.80, gender: 'male', voiceSeed: 0, baseFreq: 108, waveType: 'sawtooth', syllableMs: 165,
+                    dialogues: {
+                        arrive: [
+                            { u: "اوے کاکا! جلدی سے آرڈر لگاؤ!", r: "Oye Kaka! Jaldi se mera order lagao!" },
+                            { u: "چوہدری آ گیا ہے، سب کام چھوڑ کر میرا آرڈر لو!", r: "Chaudhry aa gaya hai, sab kaam chhor kar mera order lo!" }
+                        ],
+                        waiting: [
+                            { u: "لگتا ہے گائے دودھ دینے شہر گئی ہے؟!", r: "Lagta hai gai doodh dene shehar gayi hai?!" },
+                            { u: "میری مونچھ کا بل ڈھل گیا انتظار میں!", r: "Meri mooch ka bal dhal gaya intezar mein!" }
+                        ],
+                        happy: [
+                            { u: "واہ سائیں! دل خوش کر دتا، یہ لو ٹیپ!", r: "Waah saen! Dil khush kar ditta, ye lo tip!" },
+                            { u: "چوہدری کی دعا ہے، ڈھابا چلتا رہے!", r: "Chaudhry ki dua hai, dhaba chalta rahe!" }
+                        ],
+                        angry: [
+                            { u: "بکواس سروس! میں دوسرے ڈھابے جا رہا ہوں!", r: "Bakwaas service! Main doosre dhabe ja raha hoon!" }
+                        ]
+                    }
+                },
+                {
+                    id: 'burger', name: 'Burger Bacha', v: 1.55, rate: 1.30, gender: 'male', voiceSeed: 1, baseFreq: 215, waveType: 'triangle', syllableMs: 112,
+                    dialogues: {
+                        arrive: [
+                            { u: "برو! جلدی کرو، مجھے فریش آرڈر چاہیے!", r: "Bro! Make it quick, need a fresh order!" },
+                            { u: "یو استاد! انسٹا ولاگ کے لیے گرما گرم آرڈر لاؤ!", r: "Yo ustad! Insta vlog ke liye garma garam order lao!" }
+                        ],
+                        waiting: [
+                            { u: "ایو بھائی! اتنا ڈیلے؟ آرگینک بنا رہے ہو کیا؟", r: "Ayo bhai! Itna delay? Organic bana rahe ho kya?" }
+                        ],
+                        happy: [
+                            { u: "سپر فریش برو! کلین فائیو اسٹار ریویو!", r: "Super fresh bro! Clean 5-star review for you!" },
+                            { u: "اصلی دیسی سواد، ٹرینڈنگ ہو جائے گا!", r: "Asli desi swaad, trending ho jayega!" }
+                        ],
+                        angry: [
+                            { u: "ان بیلیویبل برو! میں ولاگ پر ایکسپوز کروں گا!", r: "Unbelievable bro! Main vlog par expose karoon ga!" }
+                        ]
+                    }
+                },
+                {
+                    id: 'phuppo', name: 'Stern Phuppo', v: 1.95, rate: 0.92, gender: 'female', voiceSeed: 2, baseFreq: 275, waveType: 'triangle', syllableMs: 142,
+                    dialogues: {
+                        arrive: [
+                            { u: "سنو! مرچ کم اور صاف ستھرا آرڈر بنانا!", r: "Suno! Mirch kam aur saaf sutra order banana!" },
+                            { u: "ہائے ہائے! اتنی بھیڑ؟ میرا آرڈر پہلے لگاؤ!", r: "Hai hai! Itni bheed? Mera order pehle lagao!" }
+                        ],
+                        waiting: [
+                            { u: "میں شروع سے کہہ رہی تھی اس ڈھابے پر مت آؤ!", r: "Main shuru se keh rahi thi is dhabe par mat aao!" }
+                        ],
+                        happy: [
+                            { u: "چلو گزارا ہے... رشتہ داروں کو بھی بتاؤں گی!", r: "Chalo guzara hai... Rishteydaaron ko bhi bataungi!" },
+                            { u: "شاباش بیٹا! بھتیجی کی مہندی پہ تم ہی بناؤ گے!", r: "Shabash beta! Bhatiji ki mehndi pe tum hi banaoge!" }
+                        ],
+                        angry: [
+                            { u: "ایسا سست ڈھابا نہیں دیکھا، توبہ توبہ!", r: "Aisa sust dhaba nahi dekha, tauba tauba!" }
+                        ]
+                    }
+                },
+                {
+                    id: 'rickshaw', name: 'Rickshaw Mama', v: 0.70, rate: 1.12, gender: 'male', voiceSeed: 3, baseFreq: 132, waveType: 'sawtooth', syllableMs: 138,
+                    dialogues: {
+                        arrive: [
+                            { u: "استاد جی! جلدی سے گرما گرم آرڈر لگاؤ!", r: "Ustad ji! Jaldi se garma garam order lagao!" },
+                            { u: "بھائی میٹر چل رہا ہے، تھوڑا تیز ہاتھ چلاؤ!", r: "Bhai meter chal raha hai, thora tez haath chalao!" }
+                        ],
+                        waiting: [
+                            { u: "سواری غصہ ہو رہی ہے استاد جی!", r: "Sawari gussa ho rahi hai ustad ji!" }
+                        ],
+                        happy: [
+                            { u: "زبردست استاد! زندہ باد پنڈی ایکسپریس!", r: "Zabardast ustad! Zindabad Pindi express!" },
+                            { u: "یہ لو ٹیپ! پٹرول کے پیسے میری طرف سے!", r: "Ye lo tip! Petrol ke paise meri taraf se!" }
+                        ],
+                        angry: [
+                            { u: "سواری بھاگ گئی تیری وجہ سے! میں چلا!", r: "Sawari bhaag gayi teri wajah se! Main chala!" }
+                        ]
+                    }
+                },
+                {
+                    id: 'cricket', name: 'Cricket Fan', v: 1.28, rate: 1.20, gender: 'male', voiceSeed: 4, baseFreq: 185, waveType: 'sawtooth', syllableMs: 118,
+                    dialogues: {
+                        arrive: [
+                            { u: "پاکستان زندہ باد! جلدی کھانا دو، میچ شروع ہے!", r: "Pakistan Zindabad! Jaldi khana do, match shuru hai!" }
+                        ],
+                        waiting: [
+                            { u: "اوور ختم ہو گیا اور آرڈر نہیں آیا؟", r: "Over khatam ho gaya aur order nahi aaya?" }
+                        ],
+                        happy: [
+                            { u: "بوم بوم کھانا! سیدھا اسٹیڈیم کے باہر!", r: "Boom boom khana! Seedha stadium ke bahar!" },
+                            { u: "مین آف دی میچ تم ہو استاد جی!", r: "Man of the match tum ho ustad ji!" }
+                        ],
+                        angry: [
+                            { u: "یہ تو رن آؤٹ ہو گیا، میں چلا!", r: "Ye to run out ho gaya, main chala!" }
+                        ]
+                    }
+                },
+                {
+                    id: 'warden', name: 'Traffic Warden', v: 0.95, rate: 0.78, gender: 'male', voiceSeed: 5, baseFreq: 148, waveType: 'sawtooth', syllableMs: 145,
+                    dialogues: {
+                        arrive: [
+                            { u: "گاڑی غلط کھڑی ہے، پر پہلے آرڈر لگاؤ!", r: "Gaari galat khadi hai, par pehle order lagao!" }
+                        ],
+                        waiting: [
+                            { u: "میرا ڈیوٹی کا وقت ہو گیا، جلدی کرو!", r: "Mera duty ka waqt ho gaya, jaldi karo!" }
+                        ],
+                        happy: [
+                            { u: "چلو آج چھوڑ دیتا ہوں، کھانا لاجواب تھا!", r: "Chalo aaj chhor deta hun, khana lajawab tha!" }
+                        ],
+                        angry: [
+                            { u: "چالان! سست سروس کا چالان!", r: "Challan! Sust service ka challan!" }
+                        ]
+                    }
+                }
+            ];
+
+            /* Game State & Safe Storage */
+            const defaultSave = () => ({ day: 1, wallet: 0, target: 300, owned: { chai: 1, samosa: 1 }, eq: {} });
+            let S = defaultSave();
+            try {
+                const raw = window.localStorage ? window.localStorage.getItem(SAVE_KEY) : null;
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.owned) S = parsed;
+                }
+            } catch (e) {}
+
+            function save() {
+                try {
+                    if (window.localStorage) {
+                        window.localStorage.setItem(SAVE_KEY, JSON.stringify(S));
+                    }
+                } catch (e) {}
+            }
+
+            const gameState = {
+                started: false,
+                soundEnabled: true,
+                voiceEnabled: true,
+                timeLeft: 60,
+                timerInterval: null,
+                spawnTimer: null,
+                ep: 0,
+                dayEarned: 0,
+                slots: {},
+                customers: [null, null, null],
+                speakingSpot: -1
+            };
+
+            const maxSlots = () => 2 + (S.eq.slots ? 1 : 0);
+            function resetSlots() {
+                Object.keys(ITEMS).forEach(k => {
+                    gameState.slots[k] = Array(maxSlots()).fill(null);
+                });
+            }
+
+            /* Web Audio API Sound Effects */
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            let audioCtx = null;
+
+            function initAudio() {
+                if (!AudioCtx) return;
+                try {
+                    if (!audioCtx) audioCtx = new AudioCtx();
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+                } catch (e) {}
+            }
+
+            function playSound(type) {
+                if (!gameState.soundEnabled) return;
+                initAudio();
+                if (!audioCtx) return;
+
+                try {
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    if (type === 'coin') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(800, now);
+                        osc.frequency.exponentialRampToValueAtTime(1400, now + 0.15);
+                        gain.gain.setValueAtTime(0.25, now);
+                        gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
+                        osc.start(now);
+                        osc.stop(now + 0.15);
+                    } else if (type === 'sizzle') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(120, now);
+                        osc.frequency.linearRampToValueAtTime(220, now + 0.25);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+                        osc.start(now);
+                        osc.stop(now + 0.25);
+                    } else if (type === 'angry') {
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(180, now);
+                        osc.frequency.linearRampToValueAtTime(80, now + 0.3);
+                        gain.gain.setValueAtTime(0.28, now);
+                        gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
+                        osc.start(now);
+                        osc.stop(now + 0.3);
+                    } else {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(420, now);
+                        osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+                        gain.gain.setValueAtTime(0.16, now);
+                        gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+                        osc.start(now);
+                        osc.stop(now + 0.08);
+                    }
+                } catch (e) {}
+            }
+
+            function toggleSound() {
+                gameState.soundEnabled = !gameState.soundEnabled;
+                $('sound-icon').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+                if (gameState.soundEnabled) playSound('pop');
+            }
+
+            /* =====================================================================
+               DUAL-ENGINE SEQUENTIAL TURN-TAKING VOICE SYSTEM
+               1. Native SpeechSynthesis (with safe user-gesture unlock & no cancel bug)
+               2. Web Audio Formant & Syllable Speech Synthesizer (Guaranteed audible
+                  voice in mobile browsers & preview iframes where TTS is muted)
+               ===================================================================== */
+            const SQ = [];
+            let isSpeaking = false;
+            let speechTimeout = null;
+            let nextTurnTimeout = null;
+            let cachedVoices = [];
+            let activeUtterance = null;
+            let activeSynthNodes = [];
+            let ttsUnlocked = false;
+            let ttsActuallySpoke = false;
+
+            function loadVoices() {
+                try {
+                    if ('speechSynthesis' in window) {
+                        cachedVoices = window.speechSynthesis.getVoices() || [];
+                    }
+                } catch (e) {}
+            }
+            if ('speechSynthesis' in window) {
+                loadVoices();
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+
+            /* Unlock both Web Audio and SpeechSynthesis directly inside user tap */
+            function unlockSpeechEngines() {
+                initAudio();
+                if (ttsUnlocked || !('speechSynthesis' in window)) return;
+                try {
+                    loadVoices();
+                    const primer = new SpeechSynthesisUtterance(' ');
+                    primer.volume = 0.01;
+                    primer.rate = 2.0;
+                    window.speechSynthesis.speak(primer);
+                    ttsUnlocked = true;
+                } catch (e) {}
+            }
+
+            function stopActiveFormantVoice() {
+                activeSynthNodes.forEach(node => {
+                    try { node.stop(); } catch (e) {}
+                    try { node.disconnect(); } catch (e) {}
+                });
+                activeSynthNodes = [];
+            }
+
+            /* Vowel Formant Frequencies (F1, F2 in Hz) for human-like spoken syllables */
+            const VOWEL_FORMANTS = {
+                a: [730, 1090],
+                e: [530, 1840],
+                i: [310, 2250],
+                o: [500, 880],
+                u: [340, 820]
+            };
+
+            function extractSyllableVowels(text) {
+                const words = (text || 'oye kaka order lao').toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean);
+                const syllables = [];
+                words.forEach((word, wIdx) => {
+                    const matches = word.match(/[aeiou]+/g) || ['a'];
+                    matches.forEach((vCluster, sIdx) => {
+                        const vChar = vCluster[0] || 'a';
+                        syllables.push({
+                            vowel: VOWEL_FORMANTS[vChar] ? vChar : 'a',
+                            wordEnd: sIdx === matches.length - 1,
+                            sentenceEnd: wIdx === words.length - 1 && sIdx === matches.length - 1
+                        });
+                    });
+                });
+                return syllables.slice(0, 26);
+            }
+
+            /* Synthesizes expressive human-like syllables with F1/F2 vocal tract filters */
+            function speakWithFormantSynth(text, opts, onComplete) {
+                stopActiveFormantVoice();
+                if (!gameState.voiceEnabled || !gameState.soundEnabled) {
+                    speechTimeout = setTimeout(onComplete, 2000);
+                    return;
+                }
+
+                initAudio();
+                if (!audioCtx) {
+                    speechTimeout = setTimeout(onComplete, 2000);
+                    return;
+                }
+
+                try {
+                    const syllables = extractSyllableVowels(text);
+                    const baseFreq = opts.baseFreq || 150;
+                    const stepSec = (opts.syllableMs || 135) / 1000;
+                    const waveType = opts.waveType || 'sawtooth';
+                    let t = audioCtx.currentTime + 0.03;
+
+                    syllables.forEach((syl, idx) => {
+                        const dur = syl.sentenceEnd ? stepSec * 1.45 : syl.wordEnd ? stepSec * 1.15 : stepSec * 0.92;
+                        const [f1Freq, f2Freq] = VOWEL_FORMANTS[syl.vowel] || VOWEL_FORMANTS.a;
+
+                        // Natural prosody pitch contour (rising emphasis, falling at sentence end)
+                        const inflection = syl.sentenceEnd ? 0.84 : (idx % 3 === 0 ? 1.14 : 1.0);
+                        const pitchStart = baseFreq * inflection * (0.96 + ((idx * 7) % 5) * 0.02);
+                        const pitchEnd = pitchStart * (syl.sentenceEnd ? 0.85 : 1.04);
+
+                        const osc = audioCtx.createOscillator();
+                        osc.type = waveType;
+                        osc.frequency.setValueAtTime(pitchStart, t);
+                        osc.frequency.linearRampToValueAtTime(pitchEnd, t + dur);
+
+                        const f1 = audioCtx.createBiquadFilter();
+                        f1.type = 'bandpass';
+                        f1.frequency.setValueAtTime(f1Freq * (opts.gender === 'female' ? 1.15 : 1.0), t);
+                        f1.Q.setValueAtTime(4.5, t);
+
+                        const f2 = audioCtx.createBiquadFilter();
+                        f2.type = 'bandpass';
+                        f2.frequency.setValueAtTime(f2Freq * (opts.gender === 'female' ? 1.15 : 1.0), t);
+                        f2.Q.setValueAtTime(5.5, t);
+
+                        const gain = audioCtx.createGain();
+                        gain.gain.setValueAtTime(0.0001, t);
+                        gain.gain.linearRampToValueAtTime(0.22, t + dur * 0.22);
+                        gain.gain.setValueAtTime(0.19, t + dur * 0.65);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+                        osc.connect(f1);
+                        osc.connect(f2);
+                        f1.connect(gain);
+                        f2.connect(gain);
+                        gain.connect(audioCtx.destination);
+
+                        osc.start(t);
+                        osc.stop(t + dur + 0.01);
+                        activeSynthNodes.push(osc);
+
+                        t += dur + (syl.wordEnd ? 0.055 : 0.018);
+                    });
+
+                    const totalDurationMs = Math.max(1400, (t - audioCtx.currentTime) * 1000 + 120);
+                    speechTimeout = setTimeout(() => {
+                        stopActiveFormantVoice();
+                        onComplete();
+                    }, totalDurationMs);
+                } catch (e) {
+                    speechTimeout = setTimeout(onComplete, 2000);
+                }
+            }
+
+            function setActiveSpeaker(spot, dialogueObj, characterName) {
+                gameState.speakingSpot = spot;
+                for (let i = 0; i < 3; i++) {
+                    const bubble = $('bubble-' + i);
+                    const wave = $('speaker-wave-' + i);
+                    if (!bubble) continue;
+
+                    if (i === spot && dialogueObj) {
+                        $('speaker-name-' + i).innerText = characterName || 'Customer';
+                        $('dialogue-urdu-' + i).innerText = dialogueObj.u;
+                        $('dialogue-' + i).innerText = dialogueObj.r;
+                        bubble.classList.remove('hidden', 'bubble-active');
+                        void bubble.offsetWidth;
+                        bubble.classList.add('bubble-active');
+                        if (wave) {
+                            wave.textContent = '🗣️';
+                            wave.classList.add('wave-speaking');
+                        }
+                    } else {
+                        bubble.classList.add('hidden');
+                        if (wave) {
+                            wave.textContent = '💬';
+                            wave.classList.remove('wave-speaking');
+                        }
+                    }
+                }
+            }
+
+            function pickVoiceForCharacter() {
+                loadVoices();
+                if (!cachedVoices.length) return null;
+                return cachedVoices.find(v => /^ur/i.test(v.lang))
+                    || cachedVoices.find(v => /^hi/i.test(v.lang))
+                    || cachedVoices.find(v => /^en-(IN|PK)/i.test(v.lang))
+                    || cachedVoices.find(v => /^en/i.test(v.lang))
+                    || cachedVoices[0];
+            }
+
+            function pumpSpeech() {
+                if (isSpeaking || !SQ.length) return;
+                const q = SQ.shift();
+
+                if (q.spot >= 0 && gameState.customers[q.spot] !== q.customerRef) {
+                    pumpSpeech();
+                    return;
+                }
+
+                isSpeaking = true;
+
+                if (q.spot >= 0) {
+                    setActiveSpeaker(q.spot, { u: q.urdu, r: q.roman }, q.name);
+                } else {
+                    setActiveSpeaker(-1, null);
+                }
+
+                let turnCompleted = false;
+                const finishTurn = () => {
+                    if (turnCompleted) return;
+                    turnCompleted = true;
+                    activeUtterance = null;
+                    clearTimeout(speechTimeout);
+                    clearTimeout(nextTurnTimeout);
+                    setActiveSpeaker(-1, null);
+                    nextTurnTimeout = setTimeout(() => {
+                        isSpeaking = false;
+                        pumpSpeech();
+                    }, 350);
+                };
+
+                const fallbackMs = Math.min(9000, Math.max(2500, (q.urdu || q.roman).length * 95));
+
+                if (!gameState.voiceEnabled || !gameState.soundEnabled || !('speechSynthesis' in window)) {
+                    speechTimeout = setTimeout(finishTurn, fallbackMs);
+                    return;
+                }
+
+                // One shared voice for everybody. Urdu voice -> Urdu script, otherwise Roman Urdu
+                // (Hindi/English voices cannot read Urdu script and would stay silent).
+                const voice = pickVoiceForCharacter();
+                const isUrduVoice = !!voice && /^ur/i.test(voice.lang);
+
+                let started = false;
+                let retried = false;
+
+                const speakText = (text, useVoice, lang) => {
+                    const u = new SpeechSynthesisUtterance(text);
+                    activeUtterance = u;
+                    if (useVoice) u.voice = useVoice;
+                    u.lang = lang;
+                    u.pitch = 1.0;
+                    u.rate = 0.95;
+                    u.volume = 1.0;
+                    u.onstart = () => {
+                        started = true;
+                        clearTimeout(speechTimeout);
+                        speechTimeout = setTimeout(finishTurn, fallbackMs + 3000);
+                    };
+                    u.onend = finishTurn;
+                    u.onerror = () => {
+                        if (!started && !retried) {
+                            retried = true;
+                            // Retry once with Roman Urdu on the browser's default voice
+                            try {
+                                window.speechSynthesis.cancel();
+                                speakText(q.roman || q.urdu, null, 'en-IN');
+                            } catch (e) { finishTurn(); }
+                        } else {
+                            finishTurn();
+                        }
+                    };
+                    window.speechSynthesis.speak(u);
+                };
+
+                try {
+                    // Clear any stuck/paused queue before our turn (turns are serialized, so this is safe)
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.resume();
+
+                    if (isUrduVoice) speakText(q.urdu, voice, voice.lang);
+                    else speakText(q.roman || q.urdu, voice, voice ? voice.lang : 'en-IN');
+
+                    speechTimeout = setTimeout(finishTurn, fallbackMs + 4500);
+                } catch (e) {
+                    speechTimeout = setTimeout(finishTurn, fallbackMs);
+                }
+            }
+
+            function enqueueDialogue(dialogueObj, options = {}) {
+                if (!dialogueObj) return;
+                const urduText = typeof dialogueObj === 'string' ? dialogueObj : dialogueObj.u;
+                const romanText = typeof dialogueObj === 'string' ? dialogueObj : dialogueObj.r;
+
+                const lastItem = SQ[SQ.length - 1];
+                if (lastItem && lastItem.spot === options.spot && lastItem.roman === romanText) return;
+
+                if (SQ.length >= 6) SQ.shift();
+                SQ.push({
+                    urdu: urduText,
+                    roman: romanText,
+                    pitch: options.pitch || 1.0,
+                    rate: options.rate || 1.0,
+                    gender: options.gender || 'male',
+                    voiceSeed: options.voiceSeed || 0,
+                    baseFreq: options.baseFreq || 150,
+                    waveType: options.waveType || 'sawtooth',
+                    syllableMs: options.syllableMs || 135,
+                    name: options.name || 'Customer',
+                    spot: options.spot !== undefined ? options.spot : -1,
+                    customerRef: options.customerRef || null
+                });
+                pumpSpeech();
+            }
+
+            function toggleVoice() {
+                gameState.voiceEnabled = !gameState.voiceEnabled;
+                $('voice-btn').style.opacity = gameState.voiceEnabled ? '1' : '0.35';
+                if (!gameState.voiceEnabled) {
+                    stopActiveFormantVoice();
+                    try {
+                        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                    } catch (e) {}
+                } else {
+                    unlockSpeechEngines();
+                }
+            }
+
+            /* =====================================================================
+               THREE.JS 3D SCENE, CHARACTERS & COUNTER COOKWARE
+               ===================================================================== */
+            // Adaptive rendering profile: prioritizes stable frame rates on Android phones.
+            const DEVICE_QUALITY = (() => {
+                const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+                    Math.min(window.innerWidth || 360, window.innerHeight || 640) < 600;
+                const cores = navigator.hardwareConcurrency || 4;
+                const memory = navigator.deviceMemory || 4;
+                const lowEnd = mobile && (cores <= 4 || memory <= 4);
+                return {
+                    mobile,
+                    lowEnd,
+                    pixelRatio: Math.min(window.devicePixelRatio || 1, mobile ? (lowEnd ? 1 : 1.25) : 1.75),
+                    antialias: !mobile,
+                    shadows: !mobile && cores >= 4
+                };
+            })();
+
+            const ThreeWorld = {
+                enabled: false,
+                scene: null,
+                camera: null,
+                renderer: null,
+                clock: null,
+                raycaster: null,
+                pointer: null,
+                mouseNdc: { x: 0, y: 0 },
+                camPreset: 0,
+                camPresets: [
+                    { pos: [0, 2.38, 4.10], look: [0, 1.18, 0.10] },
+                    { pos: [-0.72, 2.52, 4.30], look: [0.05, 1.18, 0.05] },
+                    { pos: [0.72, 2.42, 3.98], look: [-0.05, 1.22, 0.05] }
+                ],
+                spotX: [-1.25, 0, 1.25],
+                customerMeshes: [null, null, null],
+                stationMeshes: {},
+                slotMeshes: {},
+                steamParticles: [],
+                fairyBulbs: [],
+                ceilingFan: null,
+                gasCylinderMesh: null,
+                clickableObjects: [],
+                anchorFrame: 0
+            };
+
+            function updateResponsiveCamera() {
+                const w = window.innerWidth || 360;
+                const h = window.innerHeight || 640;
+                const aspect = w / h;
+                const isPortrait = aspect < 0.85;
+
+                ThreeWorld.spotX = isPortrait ? [-1.02, 0, 1.02] : [-1.45, 0, 1.45];
+                for (let i = 0; i < 3; i++) {
+                    const c = ThreeWorld.customerMeshes[i];
+                    if (c && !c.leaving) c.targetX = ThreeWorld.spotX[i];
+                }
+
+                if (!ThreeWorld.enabled || !ThreeWorld.camera || !ThreeWorld.renderer) return;
+                ThreeWorld.camera.aspect = aspect;
+                ThreeWorld.camera.fov = isPortrait ? Math.min(68, Math.max(54, 48 / aspect)) : 46;
+                ThreeWorld.camera.updateProjectionMatrix();
+                ThreeWorld.renderer.setPixelRatio(DEVICE_QUALITY.pixelRatio);
+                ThreeWorld.renderer.setSize(w, h);
+            }
+
+            function cycleCamera() {
+                ThreeWorld.camPreset = (ThreeWorld.camPreset + 1) % ThreeWorld.camPresets.length;
+                playSound('pop');
+            }
+
+            function create3DFoodDishMesh(itemKey) {
+                const dishGroup = new THREE.Group();
+                const plateMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.1 });
+                const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.068, 0.018, 16), plateMat);
+                dishGroup.add(plate);
+
+                if (itemKey === 'chai') {
+                    const glassMat = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.55, roughness: 0.1 });
+                    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.032, 0.095, 14), glassMat);
+                    cup.position.y = 0.055;
+                    const tea = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.038, 0.03, 0.072, 14),
+                        new THREE.MeshStandardMaterial({ color: 0xc27838, roughness: 0.3 })
+                    );
+                    tea.position.y = 0.046;
+                    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.005, 8, 12, Math.PI), glassMat);
+                    handle.rotation.z = -Math.PI / 2;
+                    handle.position.set(0.038, 0.055, 0);
+                    dishGroup.add(cup, tea, handle);
+                } else if (itemKey === 'samosa') {
+                    const samosaMat = new THREE.MeshStandardMaterial({ color: 0xea9a28, roughness: 0.55 });
+                    [-0.024, 0.024].forEach((sx, idx) => {
+                        const sam = new THREE.Mesh(new THREE.ConeGeometry(0.038, 0.062, 3), samosaMat);
+                        sam.position.set(sx, 0.036, idx === 0 ? -0.01 : 0.015);
+                        sam.rotation.y = idx * 0.9;
+                        sam.rotation.z = idx === 0 ? 0.25 : -0.25;
+                        dishGroup.add(sam);
+                    });
+                    const chutney = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.022, 0.018, 0.018, 12),
+                        new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.4 })
+                    );
+                    chutney.position.set(0, 0.016, -0.035);
+                    dishGroup.add(chutney);
+                } else if (itemKey === 'lassi') {
+                    const tumbler = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.045, 0.034, 0.125, 14),
+                        new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.25 })
+                    );
+                    tumbler.position.y = 0.068;
+                    const malai = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.042, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.5),
+                        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 })
+                    );
+                    malai.position.y = 0.125;
+                    dishGroup.add(tumbler, malai);
+                } else if (itemKey === 'gol') {
+                    const puriMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.65 });
+                    const coords = [[-0.026, -0.02], [0.026, -0.02], [-0.026, 0.022], [0.026, 0.022], [0, 0]];
+                    coords.forEach(([gx, gz], i) => {
+                        const puri = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), puriMat);
+                        puri.position.set(gx, i === 4 ? 0.044 : 0.025, gz);
+                        dishGroup.add(puri);
+                    });
+                } else if (itemKey === 'bunkabab') {
+                    const bunMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 });
+                    const pattyMat = new THREE.MeshStandardMaterial({ color: 0x5c2d12, roughness: 0.7 });
+                    const bottomBun = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.045, 0.022, 14), bunMat);
+                    bottomBun.position.y = 0.018;
+                    const patty = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.018, 14), pattyMat);
+                    patty.position.y = 0.036;
+                    const topBun = new THREE.Mesh(new THREE.SphereGeometry(0.048, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), bunMat);
+                    topBun.position.y = 0.045;
+                    dishGroup.add(bottomBun, patty, topBun);
+                } else if (itemKey === 'paratha') {
+                    const roll = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.024, 0.024, 0.115, 14),
+                        new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.55 })
+                    );
+                    roll.rotation.z = Math.PI * 0.42;
+                    roll.rotation.y = 0.35;
+                    roll.position.y = 0.034;
+                    dishGroup.add(roll);
+                } else if (itemKey === 'jalebi') {
+                    const jalMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x9a3412, emissiveIntensity: 0.25, roughness: 0.3 });
+                    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.01, 8, 18), jalMat);
+                    outerRing.rotation.x = Math.PI / 2;
+                    outerRing.position.y = 0.02;
+                    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.009, 8, 16), jalMat);
+                    innerRing.rotation.x = Math.PI / 2;
+                    innerRing.position.y = 0.024;
+                    dishGroup.add(outerRing, innerRing);
+                } else {
+                    const rice = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.062, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.52),
+                        new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.6 })
+                    );
+                    rice.position.y = 0.01;
+                    const masalaPiece = new THREE.Mesh(
+                        new THREE.DodecahedronGeometry(0.024, 0),
+                        new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.5 })
+                    );
+                    masalaPiece.position.set(0.01, 0.064, 0.01);
+                    dishGroup.add(rice, masalaPiece);
+                }
+                return dishGroup;
+            }
+
+            function build3DCounterStations() {
+                if (!ThreeWorld.enabled) return;
+                const keys = Object.keys(ITEMS);
+                const brassMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.82, roughness: 0.2 });
+                const copperMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.78, roughness: 0.24 });
+                const steelMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, metalness: 0.85, roughness: 0.18 });
+                const darkIronMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, metalness: 0.65, roughness: 0.42 });
+                const clayMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.85 });
+
+                keys.forEach((k, idx) => {
+                    const col = idx % 4;
+                    const row = Math.floor(idx / 4);
+                    const x = -1.65 + col * 1.10;
+                    const z = row === 0 ? 0.68 : 1.18;
+
+                    const stGroup = new THREE.Group();
+                    stGroup.position.set(x, 1.13, z);
+
+                    if (k !== 'lassi' && k !== 'gol') {
+                        const stove = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 0.035, 16), darkIronMat);
+                        stove.position.y = 0.018;
+                        stGroup.add(stove);
+                    }
+
+                    let vessel;
+                    if (k === 'chai') {
+                        vessel = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, 0.28, 18), brassMat);
+                        vessel.position.y = 0.17;
+                        const lid = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), brassMat);
+                        lid.position.y = 0.31;
+                        const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.032, 0.18, 10), brassMat);
+                        spout.position.set(0.15, 0.22, 0);
+                        spout.rotation.z = -0.65;
+                        const archHandle = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.014, 8, 16, Math.PI), darkIronMat);
+                        archHandle.position.y = 0.31;
+                        stGroup.add(lid, spout, archHandle);
+                    } else if (k === 'samosa' || k === 'jalebi') {
+                        vessel = new THREE.Mesh(new THREE.SphereGeometry(0.20, 18, 14, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55), darkIronMat);
+                        vessel.position.y = 0.21;
+                        const oilSurface = new THREE.Mesh(
+                            new THREE.CircleGeometry(0.185, 18),
+                            new THREE.MeshStandardMaterial({ color: k === 'jalebi' ? 0xf97316 : 0xfbbf24, roughness: 0.15, metalness: 0.2 })
+                        );
+                        oilSurface.rotation.x = -Math.PI / 2;
+                        oilSurface.position.y = 0.17;
+                        [-0.20, 0.20].forEach(hx => {
+                            const ear = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.008, 8, 12), darkIronMat);
+                            ear.position.set(hx, 0.21, 0);
+                            stGroup.add(ear);
+                        });
+                        stGroup.add(oilSurface);
+                    } else if (k === 'lassi' || k === 'gol') {
+                        vessel = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 14), clayMat);
+                        vessel.position.y = 0.17;
+                        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.06, 14), clayMat);
+                        neck.position.y = 0.33;
+                        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.085, 0.025, 14), brassMat);
+                        cap.position.y = 0.37;
+                        stGroup.add(neck, cap);
+                    } else if (k === 'bunkabab' || k === 'paratha') {
+                        vessel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.20, 0.03, 20), darkIronMat);
+                        vessel.position.y = 0.05;
+                        const handle = new THREE.Mesh(
+                            new THREE.CylinderGeometry(0.016, 0.02, 0.18, 10),
+                            new THREE.MeshStandardMaterial({ color: 0x78350f })
+                        );
+                        handle.rotation.z = Math.PI * 0.42;
+                        handle.position.set(0.26, 0.09, 0);
+                        stGroup.add(handle);
+                    } else {
+                        vessel = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.22, 0.26, 20), copperMat);
+                        vessel.position.y = 0.16;
+                        const clothBand = new THREE.Mesh(
+                            new THREE.TorusGeometry(0.172, 0.018, 8, 20),
+                            new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.8 })
+                        );
+                        clothBand.rotation.x = Math.PI / 2;
+                        clothBand.position.y = 0.28;
+                        const deghLid = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.025, 18), steelMat);
+                        deghLid.position.y = 0.30;
+                        stGroup.add(clothBand, deghLid);
+                    }
+                    vessel.castShadow = true;
+                    vessel.userData = { type: 'station', itemKey: k };
+                    stGroup.add(vessel);
+                    ThreeWorld.clickableObjects.push(vessel);
+
+                    if (k !== 'lassi' && k !== 'gol') {
+                        for (let s = 0; s < 3; s++) {
+                            const puff = new THREE.Mesh(
+                                new THREE.SphereGeometry(0.042, 8, 8),
+                                new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5 })
+                            );
+                            puff.position.set((Math.random() - 0.5) * 0.09, 0.26 + s * 0.12, 0);
+                            stGroup.add(puff);
+                            ThreeWorld.steamParticles.push({ mesh: puff, baseY: 0.26, speed: 0.38 + Math.random() * 0.25, phase: s * 2.1 + idx, itemKey: k });
+                        }
+                    }
+
+                    ThreeWorld.slotMeshes[k] = [];
+                    for (let sl = 0; sl < 3; sl++) {
+                        const dishGroup = create3DFoodDishMesh(k);
+                        dishGroup.position.set((sl - 1) * 0.19, 0.015, 0.25);
+                        dishGroup.visible = false;
+
+                        const slotHit = new THREE.Mesh(
+                            new THREE.CylinderGeometry(0.10, 0.10, 0.14, 10),
+                            new THREE.MeshBasicMaterial({ visible: false })
+                        );
+                        slotHit.position.y = 0.07;
+                        slotHit.userData = { type: 'slot', itemKey: k, slotIdx: sl };
+                        dishGroup.add(slotHit);
+                        ThreeWorld.clickableObjects.push(slotHit);
+
+                        stGroup.add(dishGroup);
+                        ThreeWorld.slotMeshes[k].push({ group: dishGroup });
+                    }
+
+                    ThreeWorld.scene.add(stGroup);
+                    ThreeWorld.stationMeshes[k] = stGroup;
+                });
+                sync3DProps();
+            }
+
+            function sync3DProps() {
+                if (!ThreeWorld.enabled) return;
+                if (ThreeWorld.gasCylinderMesh) {
+                    ThreeWorld.gasCylinderMesh.visible = !!S.eq.cyl;
+                }
+                Object.keys(ITEMS).forEach(k => {
+                    const st = ThreeWorld.stationMeshes[k];
+                    if (st) st.visible = !!S.owned[k];
+
+                    const slots = gameState.slots[k] || [];
+                    const meshes = ThreeWorld.slotMeshes[k] || [];
+                    meshes.forEach((m, idx) => {
+                        const val = slots[idx];
+                        if (!S.owned[k] || !val) {
+                            m.group.visible = false;
+                        } else {
+                            m.group.visible = true;
+                            m.group.scale.setScalar(val === 'cooking' ? 0.58 : 1.08);
+                        }
+                    });
+                });
+            }
+
+            function create3DCharacter(typeId, spotIdx) {
+                if (!ThreeWorld.enabled) return null;
+
+                const root = new THREE.Group();
+                const skinMap = {
+                    chaudhry: 0xf4b692,
+                    burger: 0xf7c59f,
+                    phuppo: 0xf8c9a8,
+                    rickshaw: 0xe69c73,
+                    cricket: 0xdf946b,
+                    warden: 0xd68960
+                };
+                const shirtMap = {
+                    chaudhry: 0x10b981,
+                    burger: 0x2563eb,
+                    phuppo: 0x9333ea,
+                    rickshaw: 0xea580c,
+                    cricket: 0x15803d,
+                    warden: 0x1d4ed8
+                };
+
+                const skinMat = new THREE.MeshStandardMaterial({ color: skinMap[typeId] || 0xf0b28c, roughness: 0.55 });
+                const shirtMat = new THREE.MeshStandardMaterial({ color: shirtMap[typeId] || 0x10b981, roughness: 0.65 });
+                const darkMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 });
+                const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.6, roughness: 0.3 });
+
+                const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.29, 0.72, 16), shirtMat);
+                torso.position.y = 0.86;
+                torso.castShadow = true;
+                root.add(torso);
+
+                if (typeId === 'chaudhry') {
+                    const waistcoat = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.28, 0.45, 16), darkMat);
+                    waistcoat.position.y = 0.96;
+                    root.add(waistcoat);
+                }
+
+                const leftArm = new THREE.Group();
+                leftArm.position.set(-0.31, 1.15, 0);
+                const lMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.52, 12), shirtMat);
+                lMesh.position.y = -0.24;
+                leftArm.add(lMesh);
+                leftArm.rotation.x = -0.2;
+                root.add(leftArm);
+
+                const rightArm = new THREE.Group();
+                rightArm.position.set(0.31, 1.15, 0);
+                const rMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.52, 12), shirtMat);
+                rMesh.position.y = -0.24;
+                rightArm.add(rMesh);
+                rightArm.rotation.x = -0.22;
+                root.add(rightArm);
+
+                const headGroup = new THREE.Group();
+                headGroup.position.set(0, 1.48, 0);
+                root.add(headGroup);
+
+                const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.23, 20, 18), skinMat);
+                cranium.position.y = 0.03;
+                cranium.castShadow = true;
+                headGroup.add(cranium);
+
+                const eyeMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+                const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 10), eyeMat);
+                leftEye.position.set(-0.075, 0.05, 0.21);
+                const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 10), eyeMat);
+                rightEye.position.set(0.075, 0.05, 0.21);
+                headGroup.add(leftEye, rightEye);
+
+                if (typeId === 'burger') {
+                    const frameMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+                    [-0.075, 0.075].forEach(gx => {
+                        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.01, 8, 16), frameMat);
+                        rim.position.set(gx, 0.05, 0.22);
+                        headGroup.add(rim);
+                    });
+                }
+
+                if (typeId === 'chaudhry') {
+                    const mustache = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.018, 8, 14, Math.PI), darkMat);
+                    mustache.position.set(0, -0.015, 0.22);
+                    headGroup.add(mustache);
+
+                    const pagri = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.085, 12, 22), new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.5 }));
+                    pagri.rotation.x = Math.PI / 2 - 0.15;
+                    pagri.position.set(0, 0.22, -0.02);
+                    headGroup.add(pagri);
+                } else if (typeId === 'phuppo') {
+                    const dupatta = new THREE.Mesh(new THREE.SphereGeometry(0.255, 18, 16), new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.6 }));
+                    dupatta.position.set(0, 0.05, -0.03);
+                    dupatta.scale.set(1.05, 1.05, 0.92);
+                    headGroup.add(dupatta);
+                } else if (typeId === 'rickshaw') {
+                    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.21, 0.14, 16), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+                    cap.position.set(0, 0.25, 0);
+                    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.02, 16), new THREE.MeshStandardMaterial({ color: 0x14532d }));
+                    brim.position.set(0, 0.20, 0.08);
+                    headGroup.add(cap, brim);
+                } else if (typeId === 'cricket') {
+                    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.235, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
+                    cap.position.set(0, 0.05, 0);
+                    const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.02, 16, 1, false, -0.6, 1.2), new THREE.MeshStandardMaterial({ color: 0x14532d }));
+                    visor.position.set(0, 0.14, 0.06);
+                    headGroup.add(cap, visor);
+                } else if (typeId === 'warden') {
+                    const pCap = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.23, 0.13, 16), new THREE.MeshStandardMaterial({ color: 0x1e3a8a }));
+                    pCap.position.set(0, 0.24, 0);
+                    const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 12), goldMat);
+                    badge.rotation.x = Math.PI / 2;
+                    badge.position.set(0, 0.25, 0.21);
+                    headGroup.add(pCap, badge);
+                } else {
+                    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.238, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.6), darkMat);
+                    hair.position.set(0, 0.05, -0.02);
+                    headGroup.add(hair);
+                }
+
+                const jawGroup = new THREE.Group();
+                jawGroup.position.set(0, -0.085, 0.18);
+                const mouthBar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.024, 0.04), new THREE.MeshBasicMaterial({ color: 0x450a0a }));
+                jawGroup.add(mouthBar);
+                headGroup.add(jawGroup);
+
+                const hitBox = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.78, 1.95, 0.72),
+                    new THREE.MeshBasicMaterial({ visible: false })
+                );
+                hitBox.position.y = 0.98;
+                hitBox.userData = { type: 'customer', spot: spotIdx };
+                root.add(hitBox);
+                ThreeWorld.clickableObjects.push(hitBox);
+
+                const targetX = ThreeWorld.spotX[spotIdx];
+                const targetZ = -0.32;
+                root.position.set(targetX, 0, -1.55);
+                root.scale.setScalar(1.08);
+                ThreeWorld.scene.add(root);
+
+                return {
+                    root,
+                    headGroup,
+                    jawGroup,
+                    leftEye,
+                    rightEye,
+                    leftArm,
+                    rightArm,
+                    hitBox,
+                    targetX,
+                    targetZ,
+                    leaving: false,
+                    phase: Math.random() * Math.PI * 2,
+                    blinkTimer: 2 + Math.random() * 3
+                };
+            }
+
+            function dispose3DCharacter(spot) {
+                const c = ThreeWorld.customerMeshes[spot];
+                if (!c) return;
+                if (c.hitBox) {
+                    const idx = ThreeWorld.clickableObjects.indexOf(c.hitBox);
+                    if (idx > -1) ThreeWorld.clickableObjects.splice(idx, 1);
+                }
+                if (ThreeWorld.scene && c.root) {
+                    ThreeWorld.scene.remove(c.root);
+                }
+                ThreeWorld.customerMeshes[spot] = null;
+            }
+
+            function handle3DPointerDown(e) {
+                if (!ThreeWorld.enabled || !gameState.started || gameState.timeLeft <= 0) return;
+                const rect = ThreeWorld.renderer.domElement.getBoundingClientRect();
+                ThreeWorld.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                ThreeWorld.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+                ThreeWorld.raycaster.setFromCamera(ThreeWorld.pointer, ThreeWorld.camera);
+                const hits = ThreeWorld.raycaster.intersectObjects(ThreeWorld.clickableObjects, false);
+                if (!hits.length) return;
+
+                for (let i = 0; i < hits.length; i++) {
+                    const data = hits[i].object.userData;
+                    if (!data) continue;
+                    if (data.type === 'slot' && S.owned[data.itemKey]) {
+                        serve(data.itemKey, data.slotIdx);
+                        return;
+                    }
+                    if (data.type === 'station' && S.owned[data.itemKey]) {
+                        cook(data.itemKey);
+                        return;
+                    }
+                    if (data.type === 'customer') {
+                        const cust = gameState.customers[data.spot];
+                        if (cust) {
+                            showDialogue(data.spot, cust.currentDialogue || R(cust.type.dialogues.arrive), cust.type);
+                            playSound('pop');
+                        }
+                        return;
+                    }
+                }
+            }
+
+            const tempVec = new THREE.Vector3();
+            function update2DAnchors() {
+                const isMobile = (window.innerWidth || 360) < 640;
+                const fallbackXs = isMobile
+                    ? [window.innerWidth * 0.2, window.innerWidth * 0.5, window.innerWidth * 0.8]
+                    : [window.innerWidth * 0.24, window.innerWidth * 0.5, window.innerWidth * 0.76];
+                const fallbackY = window.innerHeight * 0.44;
+
+                for (let i = 0; i < 3; i++) {
+                    const anchor = $('anchor-' + i);
+                    const charObj = ThreeWorld.customerMeshes[i];
+                    const cust = gameState.customers[i];
+
+                    if (!anchor) continue;
+                    if (!cust || (ThreeWorld.enabled && (!charObj || charObj.leaving))) {
+                        anchor.classList.add('hidden');
+                        continue;
+                    }
+
+                    anchor.classList.remove('hidden');
+
+                    let screenX = fallbackXs[i];
+                    let screenY = fallbackY;
+
+                    if (ThreeWorld.enabled && charObj && ThreeWorld.camera) {
+                        tempVec.set(charObj.root.position.x, charObj.root.position.y + 2.25, charObj.root.position.z);
+                        tempVec.project(ThreeWorld.camera);
+                        screenX = (tempVec.x * 0.5 + 0.5) * window.innerWidth;
+                        screenY = (-tempVec.y * 0.5 + 0.5) * window.innerHeight;
+                    }
+
+                    const padX = isMobile ? 78 : 115;
+                    const clampedX = Math.max(padX, Math.min(window.innerWidth - padX, screenX));
+                    const clampedY = Math.max(125, Math.min(window.innerHeight * 0.66, screenY));
+
+                    anchor.style.transform = `translate(${clampedX}px, ${clampedY}px) translate(-50%, -100%)`;
+                }
+            }
+
+            function animate3D() {
+                if (!ThreeWorld.enabled) return;
+                window.requestAnimationFrame(animate3D);
+
+                const dt = Math.min(ThreeWorld.clock.getDelta(), 0.05);
+                const elapsed = ThreeWorld.clock.getElapsedTime();
+
+                const preset = ThreeWorld.camPresets[ThreeWorld.camPreset] || ThreeWorld.camPresets[0];
+                const desiredPos = new THREE.Vector3(
+                    preset.pos[0] + ThreeWorld.mouseNdc.x * 0.22,
+                    preset.pos[1] + ThreeWorld.mouseNdc.y * 0.12,
+                    preset.pos[2]
+                );
+                ThreeWorld.camera.position.lerp(desiredPos, 3.5 * dt);
+                ThreeWorld.camera.lookAt(preset.look[0], preset.look[1], preset.look[2]);
+
+                if (ThreeWorld.ceilingFan) {
+                    ThreeWorld.ceilingFan.rotation.y += (S.eq.fan ? 11 : 4.2) * dt;
+                }
+
+                ThreeWorld.fairyBulbs.forEach((b, idx) => {
+                    const pulse = 0.7 + 0.3 * Math.sin(elapsed * 3.5 + idx * 0.9);
+                    b.material.emissiveIntensity = pulse;
+                });
+
+                ThreeWorld.steamParticles.forEach(p => {
+                    const owned = !!S.owned[p.itemKey];
+                    p.mesh.visible = owned;
+                    if (!owned) return;
+                    const t = (elapsed * p.speed + p.phase) % 1;
+                    p.mesh.position.y = p.baseY + t * 0.36;
+                    p.mesh.scale.setScalar(0.6 + t * 1.1);
+                    p.mesh.material.opacity = (1 - t) * 0.48;
+                });
+
+                for (let i = 0; i < 3; i++) {
+                    const c = ThreeWorld.customerMeshes[i];
+                    if (!c) continue;
+
+                    const dx = c.targetX - c.root.position.x;
+                    const dz = c.targetZ - c.root.position.z;
+                    const dist = Math.hypot(dx, dz);
+
+                    if (dist > 0.02) {
+                        c.root.position.x += dx * 4.5 * dt;
+                        c.root.position.z += dz * 4.5 * dt;
+                        c.root.position.y = Math.abs(Math.sin(elapsed * 12 + c.phase)) * 0.045;
+                    } else {
+                        c.root.position.y = Math.sin(elapsed * 2.4 + c.phase) * 0.018;
+                    }
+
+                    c.blinkTimer -= dt;
+                    if (c.blinkTimer <= 0) {
+                        c.leftEye.scale.y = 0.1;
+                        c.rightEye.scale.y = 0.1;
+                        if (c.blinkTimer <= -0.14) {
+                            c.leftEye.scale.y = 1;
+                            c.rightEye.scale.y = 1;
+                            c.blinkTimer = 2.4 + Math.random() * 3.2;
+                        }
+                    }
+
+                    const isTalking = (gameState.speakingSpot === i);
+                    if (isTalking) {
+                        const talkWave = Math.abs(Math.sin(elapsed * 18));
+                        c.jawGroup.position.y = -0.085 - talkWave * 0.032;
+                        c.jawGroup.rotation.x = talkWave * 0.35;
+                        c.headGroup.rotation.x = Math.sin(elapsed * 9) * 0.09;
+                        c.headGroup.rotation.y = Math.sin(elapsed * 5.5) * 0.12;
+                        c.rightArm.rotation.x = -0.45 + Math.sin(elapsed * 10) * 0.18;
+                    } else {
+                        c.jawGroup.position.y += (-0.085 - c.jawGroup.position.y) * 12 * dt;
+                        c.jawGroup.rotation.x += (0 - c.jawGroup.rotation.x) * 12 * dt;
+                        c.headGroup.rotation.x = Math.sin(elapsed * 1.6 + c.phase) * 0.03;
+                        c.headGroup.rotation.y = Math.sin(elapsed * 1.1 + c.phase) * 0.07;
+                        c.rightArm.rotation.x += (-0.22 - c.rightArm.rotation.x) * 8 * dt;
+                    }
+                }
+
+                // DOM overlays do not need recalculating on every GPU frame.
+                ThreeWorld.anchorFrame++;
+                if (ThreeWorld.anchorFrame % 2 === 0) update2DAnchors();
+                ThreeWorld.renderer.render(ThreeWorld.scene, ThreeWorld.camera);
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (ThreeWorld.clock) ThreeWorld.clock.stop();
+                } else if (ThreeWorld.enabled && ThreeWorld.clock) {
+                    ThreeWorld.clock.start();
+                }
+            });
+
+            function initThreeScene() {
+                if (ThreeWorld.enabled) return;
+                if (!window.THREE || !window.THREE.WebGLRenderer) {
+                    ThreeWorld.enabled = false;
+                    return;
+                }
+
+                const canvas = $('three-canvas');
+                if (!canvas) return;
+
+                try {
+                    const scene = new THREE.Scene();
+                    scene.background = new THREE.Color(0x160926);
+                    scene.fog = new THREE.FogExp2(0x160926, 0.045);
+
+                    const camera = new THREE.PerspectiveCamera(
+                        46,
+                        (window.innerWidth || 360) / (window.innerHeight || 640),
+                        0.1,
+                        60
+                    );
+                    camera.position.set(...ThreeWorld.camPresets[0].pos);
+                    camera.lookAt(...ThreeWorld.camPresets[0].look);
+
+                    const renderer = new THREE.WebGLRenderer({
+                        canvas,
+                        antialias: DEVICE_QUALITY.antialias,
+                        powerPreference: 'high-performance',
+                        stencil: false,
+                        depth: true,
+                        alpha: false,
+                        failIfMajorPerformanceCaveat: false
+                    });
+                    renderer.setPixelRatio(DEVICE_QUALITY.pixelRatio);
+                    renderer.setSize(window.innerWidth || 360, window.innerHeight || 640);
+                    // Real-time soft shadows are costly on many mobile GPUs.
+                    renderer.shadowMap.enabled = DEVICE_QUALITY.shadows;
+                    renderer.shadowMap.type = THREE.PCFShadowMap;
+                    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                    renderer.toneMappingExposure = 1.22;
+
+                    ThreeWorld.scene = scene;
+                    ThreeWorld.camera = camera;
+                    ThreeWorld.renderer = renderer;
+                    ThreeWorld.clock = new THREE.Clock();
+                    ThreeWorld.raycaster = new THREE.Raycaster();
+                    ThreeWorld.pointer = new THREE.Vector2();
+                    ThreeWorld.enabled = true;
+
+                    const hemiLight = new THREE.HemisphereLight(0xffe5b4, 0x2b1055, 0.9);
+                    scene.add(hemiLight);
+
+                    const mainWarmLight = new THREE.DirectionalLight(0xffedd5, 1.15);
+                    mainWarmLight.position.set(2.5, 6.2, 5.2);
+                    mainWarmLight.castShadow = DEVICE_QUALITY.shadows;
+                    scene.add(mainWarmLight);
+
+                    const frontFaceLight = new THREE.PointLight(0xfff3d6, 1.15, 9);
+                    frontFaceLight.position.set(0, 2.35, 2.3);
+                    scene.add(frontFaceLight);
+
+                    const lanternColors = [0xffb703, 0xfb8500, 0xff006e];
+                    [-1.6, 0, 1.6].forEach((lx, idx) => {
+                        const pLight = new THREE.PointLight(lanternColors[idx % lanternColors.length], 0.9, 7);
+                        pLight.position.set(lx, 3.05, 0.35);
+                        scene.add(pLight);
+                    });
+
+                    const floor = new THREE.Mesh(
+                        new THREE.PlaneGeometry(18, 14),
+                        new THREE.MeshStandardMaterial({ color: 0x291738, roughness: 0.75 })
+                    );
+                    floor.rotation.x = -Math.PI / 2;
+                    floor.receiveShadow = true;
+                    scene.add(floor);
+
+                    const backWall = new THREE.Mesh(
+                        new THREE.BoxGeometry(14, 5.5, 0.3),
+                        new THREE.MeshStandardMaterial({ color: 0x3b1348, roughness: 0.7 })
+                    );
+                    backWall.position.set(0, 2.4, -2.4);
+                    scene.add(backWall);
+
+                    const counterBody = new THREE.Mesh(
+                        new THREE.BoxGeometry(5.6, 1.05, 1.15),
+                        new THREE.MeshStandardMaterial({ color: 0x4a2511, roughness: 0.55 })
+                    );
+                    counterBody.position.set(0, 0.52, 0.95);
+                    counterBody.castShadow = true;
+                    counterBody.receiveShadow = true;
+                    scene.add(counterBody);
+
+                    const counterTop = new THREE.Mesh(
+                        new THREE.BoxGeometry(5.75, 0.1, 1.28),
+                        new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.25, roughness: 0.35 })
+                    );
+                    counterTop.position.set(0, 1.08, 0.95);
+                    counterTop.castShadow = true;
+                    counterTop.receiveShadow = true;
+                    scene.add(counterTop);
+
+                    const gasCyl = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.16, 0.16, 0.44, 16),
+                        new THREE.MeshStandardMaterial({ color: 0xdc2626, metalness: 0.4, roughness: 0.4 })
+                    );
+                    gasCyl.position.set(2.35, 0.22, 0.75);
+                    gasCyl.visible = false;
+                    scene.add(gasCyl);
+                    ThreeWorld.gasCylinderMesh = gasCyl;
+
+                    const fanGroup = new THREE.Group();
+                    fanGroup.position.set(0, 3.25, 0.45);
+                    const fanHub = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 12), new THREE.MeshStandardMaterial({ color: 0xfbbf24 }));
+                    fanGroup.add(fanHub);
+                    for (let b = 0; b < 3; b++) {
+                        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.015, 0.11), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+                        const angle = (b * Math.PI * 2) / 3;
+                        blade.position.set(Math.cos(angle) * 0.28, 0, Math.sin(angle) * 0.28);
+                        blade.rotation.y = -angle;
+                        fanGroup.add(blade);
+                    }
+                    scene.add(fanGroup);
+                    ThreeWorld.ceilingFan = fanGroup;
+
+                    const bulbColors = [0xffbe0b, 0xff006e, 0x3a86ff, 0x06d6a0];
+                    for (let i = 0; i < 11; i++) {
+                        const t = i / 10;
+                        const bx = -2.7 + t * 5.4;
+                        const by = 3.35 - Math.sin(t * Math.PI) * 0.28;
+                        const bulb = new THREE.Mesh(
+                            new THREE.SphereGeometry(0.055, 10, 10),
+                            new THREE.MeshStandardMaterial({
+                                color: bulbColors[i % bulbColors.length],
+                                emissive: bulbColors[i % bulbColors.length],
+                                emissiveIntensity: 0.85
+                            })
+                        );
+                        bulb.position.set(bx, by, -1.8);
+                        scene.add(bulb);
+                        ThreeWorld.fairyBulbs.push(bulb);
+                    }
+
+                    build3DCounterStations();
+                    updateResponsiveCamera();
+
+                    window.addEventListener('resize', updateResponsiveCamera);
+                    window.addEventListener('pointermove', e => {
+                        ThreeWorld.mouseNdc.x = (e.clientX / (window.innerWidth || 1)) * 2 - 1;
+                        ThreeWorld.mouseNdc.y = -(e.clientY / (window.innerHeight || 1)) * 2 + 1;
+                    }, { passive: true });
+
+                    canvas.addEventListener('pointerdown', handle3DPointerDown);
+                    animate3D();
+                } catch (err) {
+                    ThreeWorld.enabled = false;
+                }
+            }
+
+            /* =====================================================================
+               GAMEPLAY LOOP, ORDERS & SHOP
+               ===================================================================== */
+            let toastTimer = 0;
+            function toast(msg, dialogueObj) {
+                const t = $('toast');
+                if (!t) return;
+                t.textContent = msg;
+                t.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+                if (dialogueObj) {
+                    enqueueDialogue(dialogueObj, {
+                        pitch: 0.62,
+                        rate: 0.88,
+                        gender: 'male',
+                        voiceSeed: 6,
+                        baseFreq: 135,
+                        waveType: 'triangle',
+                        syllableMs: 140,
+                        spot: -1
+                    });
+                }
+            }
+
+            function updateUI() {
+                $('cash-earned').innerText = S.wallet;
+                $('current-day').innerText = S.day;
+                $('target-earning').innerText = S.target;
+                $('day-earned').innerText = gameState.dayEarned;
+            }
+
+            function startGame() {
+                gameState.started = true;
+                const modal = $('start-modal');
+                if (modal) modal.classList.add('hidden');
+                initThreeScene();
+                unlockSpeechEngines();
+                beginDay();
+            }
+
+            function beginDay() {
+                resetGameValues();
+                SQ.length = 0;
+                isSpeaking = false;
+                clearTimeout(speechTimeout);
+                clearTimeout(nextTurnTimeout);
+                startTimer();
+                spawnLoop();
+                toast('Day ' + S.day + ' Shuru!', R(UST.start));
+            }
+
+            function resetGameValues() {
+                gameState.ep++;
+                gameState.dayEarned = 0;
+                gameState.timeLeft = 60;
+                resetSlots();
+                for (let i = 0; i < 3; i++) removeCustomer(i, true);
+                renderCounter();
+                sync3DProps();
+                updateTimerDisplay();
+                updateUI();
+            }
+
+            function startTimer() {
+                clearInterval(gameState.timerInterval);
+                gameState.timerInterval = setInterval(() => {
+                    gameState.timeLeft--;
+                    updateTimerDisplay();
+                    if (gameState.timeLeft <= 0) endDay();
+                }, 1000);
+            }
+
+            function updateTimerDisplay() {
+                const t = Math.max(0, gameState.timeLeft);
+                $('timer').innerText = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+            }
+
+            function spawnLoop() {
+                clearInterval(gameState.spawnTimer);
+                const spawnAction = () => {
+                    const emptySpot = gameState.customers.findIndex(c => c === null);
+                    if (emptySpot !== -1 && gameState.timeLeft > 0) createCustomer(emptySpot);
+                };
+                gameState.spawnTimer = setInterval(spawnAction, Math.max(3000, 4400 - S.day * 150));
+                setTimeout(spawnAction, 600);
+            }
+
+            function renderCounter() {
+                const el = $('counter');
+                if (!el) return;
+
+                el.innerHTML = Object.keys(ITEMS).map(k => {
+                    const I = ITEMS[k];
+                    if (!S.owned[k]) {
+                        const needCyl = I.need && !S.eq[I.need];
+                        return `<button type="button" data-buy-item="${k}" class="action-btn bg-slate-900/80 border-2 border-dashed ${needCyl ? 'border-slate-600' : 'border-emerald-600'} rounded-2xl p-1.5 flex flex-col items-center justify-center text-center min-h-[84px] cursor-pointer">
+                            <div class="text-xl">🔒</div>
+                            <div class="text-[9px] sm:text-[10px] font-bold text-amber-200 leading-tight">${I.icon} ${I.st}</div>
+                            <div class="text-[10px] sm:text-[11px] font-black text-emerald-400">Rs.${I.cost}</div>
+                            ${needCyl ? '<div class="text-[8px] text-rose-300">🛢️ Cylinder Chahiye</div>' : ''}
+                        </button>`;
+                    }
+
+                    const slots = gameState.slots[k] || [];
+                    const busy = slots.includes('cooking');
+
+                    return `<div class="bg-amber-950/85 border-2 border-amber-700/80 rounded-2xl p-1 flex flex-col items-center justify-between shadow-lg min-h-[84px]">
+                        <div class="text-[9px] sm:text-[10px] font-bold text-amber-300 text-center leading-tight truncate w-full">${I.icon} ${I.st}</div>
+                        <button type="button" data-cook-item="${k}" class="action-btn relative my-0.5 active:scale-95 transition cursor-pointer px-2">
+                            <span class="text-xl sm:text-2xl inline-block ${busy ? 'sizzle-anim' : ''}">${I.tool}</span>
+                            ${busy ? '<span class="absolute -top-2 left-1/2 -translate-x-1/2 text-xs steam-effect">♨️</span>' : ''}
+                        </button>
+                        <div class="flex flex-wrap justify-center gap-1">
+                            ${slots.map((val, idx) => `
+                                <button type="button" data-serve-item="${k}" data-serve-slot="${idx}" class="action-btn w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-slate-900/85 border-2 ${val === k ? 'border-amber-400 bg-amber-900/60 cursor-pointer' : 'border-dashed border-amber-700'} flex items-center justify-center text-sm sm:text-base">
+                                    ${val === 'cooking' ? '⏳' : val ? `<span class="bounce-anim">${I.icon}</span>` : ''}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            function cookTime(k) {
+                let mult = 1.0;
+                if (S.eq.cyl && k !== 'lassi' && k !== 'gol') mult *= 0.8;
+                if (k === 'chai' && S.eq.kettle) mult *= 0.6;
+                return ITEMS[k].cook * mult;
+            }
+
+            function cook(k) {
+                if (!gameState.started || gameState.timeLeft <= 0) return;
+                const slots = gameState.slots[k];
+                if (!slots) return;
+                const emptyIdx = slots.indexOf(null);
+                if (emptyIdx < 0) return;
+
+                const ep = gameState.ep;
+                slots[emptyIdx] = 'cooking';
+                playSound('sizzle');
+                renderCounter();
+                sync3DProps();
+
+                setTimeout(() => {
+                    if (ep !== gameState.ep) return;
+                    slots[emptyIdx] = k;
+                    renderCounter();
+                    sync3DProps();
+                    playSound('pop');
+                }, cookTime(k));
+            }
+
+            function renderOrders(spot) {
+                const cust = gameState.customers[spot];
+                const el = $('order-container-' + spot);
+                if (!el) return;
+                el.innerHTML = cust
+                    ? cust.orders.map(k => `<span class="text-sm sm:text-base bg-white px-1 py-0.5 rounded-lg border border-amber-400 shadow-sm">${ITEMS[k].icon}</span>`).join('')
+                    : '';
+            }
+
+            function buildOrderDialogue(template, orders) {
+                const base = R(template.dialogues.arrive);
+                if (!orders || !orders.length) return base;
+                const urduList = orders.map(k => ITEMS[k].urdu).join(' اور ');
+                const romanList = orders.map(k => ITEMS[k].name).join(' & ');
+                return {
+                    u: `${base.u} (${urduList})`,
+                    r: `${base.r} [${romanList}]`
+                };
+            }
+
+            function showDialogue(spot, dialogueObj, customerTemplate) {
+                const cust = gameState.customers[spot];
+                if (!dialogueObj) return;
+                if (cust) cust.currentDialogue = dialogueObj;
+
+                enqueueDialogue(dialogueObj, {
+                    pitch: customerTemplate ? customerTemplate.v : 1.0,
+                    rate: customerTemplate ? customerTemplate.rate : 1.0,
+                    gender: customerTemplate ? customerTemplate.gender : 'male',
+                    voiceSeed: customerTemplate ? customerTemplate.voiceSeed : spot,
+                    baseFreq: customerTemplate ? customerTemplate.baseFreq : 150,
+                    waveType: customerTemplate ? customerTemplate.waveType : 'sawtooth',
+                    syllableMs: customerTemplate ? customerTemplate.syllableMs : 135,
+                    name: customerTemplate ? customerTemplate.name : 'Customer',
+                    spot: spot,
+                    customerRef: cust
+                });
+            }
+
+            function pickDistinctCustomerTemplate() {
+                const activeIds = gameState.customers.filter(Boolean).map(c => c.type.id);
+                const available = CUSTOMER_TYPES.filter(t => !activeIds.includes(t.id));
+                return R(available.length ? available : CUSTOMER_TYPES);
+            }
+
+            function createCustomer(spot) {
+                const template = pickDistinctCustomerTemplate();
+                const ownedKeys = Object.keys(ITEMS).filter(k => S.owned[k]);
+                const orderCount = (Math.random() > 0.6 ? 2 : 1) + (S.day >= 4 && Math.random() > 0.85 ? 1 : 0);
+
+                const orders = [];
+                for (let i = 0; i < orderCount; i++) orders.push(R(ownedKeys));
+
+                const entryDialogue = buildOrderDialogue(template, orders);
+
+                dispose3DCharacter(spot);
+                ThreeWorld.customerMeshes[spot] = create3DCharacter(template.id, spot);
+
+                const customer = {
+                    spotIdx: spot,
+                    type: template,
+                    currentDialogue: entryDialogue,
+                    orders: orders,
+                    patience: 100,
+                    patienceInterval: null,
+                    warned: false
+                };
+
+                gameState.customers[spot] = customer;
+
+                renderOrders(spot);
+                $('order-container-' + spot).classList.remove('hidden');
+                $('patience-container-' + spot).classList.remove('hidden');
+
+                const bar = $('patience-bar-' + spot);
+                bar.style.width = '100%';
+                bar.className = 'patience-bar bg-emerald-500 h-full rounded-full';
+
+                update2DAnchors();
+                showDialogue(spot, entryDialogue, template);
+                playSound('pop');
+
+                customer.patienceInterval = setInterval(() => {
+                    customer.patience -= 3.2 * (S.eq.fan ? 0.75 : 1.0);
+                    const currentBar = $('patience-bar-' + spot);
+
+                    if (currentBar) {
+                        currentBar.style.width = Math.max(0, customer.patience) + '%';
+                        if (customer.patience < 35) currentBar.className = 'patience-bar bg-rose-500 h-full rounded-full';
+                        else if (customer.patience < 65) currentBar.className = 'patience-bar bg-amber-400 h-full rounded-full';
+                    }
+
+                    if (customer.patience < 32 && !customer.warned) {
+                        customer.warned = true;
+                        showDialogue(spot, R(template.dialogues.waiting), template);
+                    }
+
+                    if (customer.patience <= 0) {
+                        clearInterval(customer.patienceInterval);
+                        showDialogue(spot, R(template.dialogues.angry), template);
+                        playSound('angry');
+                        setTimeout(() => {
+                            if (gameState.customers[spot] === customer) removeCustomer(spot);
+                        }, 2400);
+                    }
+                }, 1000);
+            }
+
+            function serve(itemKey, slotIdx) {
+                const slots = gameState.slots[itemKey];
+                if (!slots || slots[slotIdx] !== itemKey) return;
+
+                let matchedSpot = -1;
+                for (let j = 0; j < 3; j++) {
+                    const c = gameState.customers[j];
+                    if (c && c.orders.includes(itemKey)) {
+                        matchedSpot = j;
+                        break;
+                    }
+                }
+
+                if (matchedSpot < 0) {
+                    playSound('pop');
+                    return;
+                }
+
+                slots[slotIdx] = null;
+                const customer = gameState.customers[matchedSpot];
+                customer.orders.splice(customer.orders.indexOf(itemKey), 1);
+
+                let price = ITEMS[itemKey].price;
+                if (itemKey === 'samosa' && S.eq.chutney) price += 25;
+                if (customer.patience > 60) price += 20;
+
+                gameState.dayEarned += price;
+                S.wallet += price;
+                save();
+                updateUI();
+                playSound('coin');
+                renderCounter();
+                sync3DProps();
+                renderOrders(matchedSpot);
+
+                if (!customer.orders.length) {
+                    clearInterval(customer.patienceInterval);
+                    showDialogue(matchedSpot, R(customer.type.dialogues.happy), customer.type);
+                    setTimeout(() => {
+                        if (gameState.customers[matchedSpot] === customer) removeCustomer(matchedSpot);
+                    }, 1800);
+                }
+            }
+
+            function removeCustomer(spot, immediate = false) {
+                const cust = gameState.customers[spot];
+                if (cust && cust.patienceInterval) clearInterval(cust.patienceInterval);
+                gameState.customers[spot] = null;
+
+                for (let q = SQ.length - 1; q >= 0; q--) {
+                    if (SQ[q].spot === spot) SQ.splice(q, 1);
+                }
+
+                $('order-container-' + spot).classList.add('hidden');
+                $('patience-container-' + spot).classList.add('hidden');
+                $('bubble-' + spot).classList.add('hidden');
+                $('anchor-' + spot).classList.add('hidden');
+                if (gameState.speakingSpot === spot) setActiveSpeaker(-1, null);
+
+                const charObj = ThreeWorld.customerMeshes[spot];
+                if (!charObj) return;
+
+                if (immediate) {
+                    dispose3DCharacter(spot);
+                } else {
+                    charObj.leaving = true;
+                    charObj.targetZ = -2.2;
+                    charObj.targetX = charObj.targetX + (spot === 0 ? -1.4 : 1.4);
+                    setTimeout(() => {
+                        if (ThreeWorld.customerMeshes[spot] === charObj) dispose3DCharacter(spot);
+                    }, 650);
+                }
+            }
+
+            function buyItem(itemKey) {
+                const I = ITEMS[itemKey];
+                if (!I || S.owned[itemKey]) return;
+
+                if (I.need && !S.eq[I.need]) {
+                    toast('🛢️ Pehle Gas Cylinder lo!', R(UST.need));
+                    playSound('angry');
+                    return;
+                }
+
+                if (S.wallet < I.cost) {
+                    toast('Paise kam hain! Rs.' + I.cost + ' chahiye', R(UST.broke));
+                    playSound('angry');
+                    return;
+                }
+
+                S.wallet -= I.cost;
+                S.owned[itemKey] = 1;
+                playSound('coin');
+                save();
+                renderCounter();
+                sync3DProps();
+                renderShop();
+                updateUI();
+                toast(I.icon + ' ' + I.st + ' Unlocked!', R(UST.unlock));
+            }
+
+            function buyEq(eqKey) {
+                const E = EQ[eqKey];
+                if (!E || S.eq[eqKey]) return;
+
+                if (S.wallet < E.c) {
+                    toast('Paise kam hain! Rs.' + E.c + ' chahiye', R(UST.broke));
+                    playSound('angry');
+                    return;
+                }
+
+                S.wallet -= E.c;
+                S.eq[eqKey] = 1;
+                if (eqKey === 'slots') {
+                    Object.keys(gameState.slots).forEach(k => gameState.slots[k].push(null));
+                }
+                playSound('coin');
+                save();
+                renderCounter();
+                sync3DProps();
+                renderShop();
+                updateUI();
+                toast(E.i + ' ' + E.n + ' Bought!', R(UST.unlock));
+            }
+
+            function renderShop() {
+                const rows = [];
+                Object.keys(EQ).forEach(k => {
+                    const E = EQ[k];
+                    const done = !!S.eq[k];
+                    const can = !done && S.wallet >= E.c;
+                    rows.push(`
+                        <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-700 flex justify-between items-center text-left gap-2">
+                            <div>
+                                <div class="text-xs font-bold text-amber-300">${E.i} ${E.n}</div>
+                                <div class="text-[10px] text-slate-400">${E.d}</div>
+                            </div>
+                            <button type="button" data-buy-eq="${k}" ${can ? '' : 'disabled'} class="action-btn ${done ? 'bg-slate-700 text-slate-400' : can ? 'bg-emerald-600 text-white border border-emerald-400 cursor-pointer' : 'bg-slate-800 text-slate-500'} font-bold text-xs px-3 py-1.5 rounded-lg whitespace-nowrap">
+                                ${done ? 'Bought ✔' : 'Rs.' + E.c}
+                            </button>
+                        </div>
+                    `);
+                });
+
+                Object.keys(ITEMS).forEach(k => {
+                    const I = ITEMS[k];
+                    if (I.cost) {
+                        const done = !!S.owned[k];
+                        const blocked = I.need && !S.eq[I.need];
+                        const can = !done && !blocked && S.wallet >= I.cost;
+                        rows.push(`
+                            <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-700 flex justify-between items-center text-left gap-2">
+                                <div>
+                                    <div class="text-xs font-bold text-amber-300">${I.icon} ${I.st} (${I.name})</div>
+                                    <div class="text-[10px] text-slate-400">Earns Rs.${I.price} per order${blocked ? ' (Need 🛢️ Cylinder)' : ''}</div>
+                                </div>
+                                <button type="button" data-buy-item="${k}" ${can ? '' : 'disabled'} class="action-btn ${done ? 'bg-slate-700 text-slate-400' : can ? 'bg-emerald-600 text-white border border-emerald-400 cursor-pointer' : 'bg-slate-800 text-slate-500'} font-bold text-xs px-3 py-1.5 rounded-lg whitespace-nowrap">
+                                    ${done ? 'Unlocked ✔' : 'Rs.' + I.cost}
+                                </button>
+                            </div>
+                        `);
+                    }
+                });
+
+                $('shop-list').innerHTML = '<div class="text-xs text-emerald-300 text-left font-bold mb-1">💵 Wallet Balance: Rs.' + S.wallet + '</div>' + rows.join('');
+            }
+
+            function endDay() {
+                clearInterval(gameState.timerInterval);
+                clearInterval(gameState.spawnTimer);
+                gameState.ep++;
+                gameState.timeLeft = 0;
+                for (let i = 0; i < 3; i++) removeCustomer(i, true);
+
+                const passed = gameState.dayEarned >= S.target;
+                $('modal-earnings').innerText = gameState.dayEarned;
+                $('modal-target').innerText = S.target;
+
+                $('result-title').innerText = passed ? 'Day ' + S.day + ' Cleared! 🎉' : 'Day ' + S.day + ' Target Missed! 😞';
+                $('result-subtitle').innerText = passed ? 'Shabash! Target poora hua! Buy upgrades for next day.' : 'Target poora nahi hua, par kamayi wallet mein hai. Try again!';
+                $('next-day-btn').innerText = passed ? 'CONTINUE TO NEXT DAY ➡️' : 'TRY AGAIN 🔁';
+
+                if (passed) {
+                    S.day++;
+                    S.target += 200;
+                }
+                save();
+                updateUI();
+                renderShop();
+                renderCounter();
+                sync3DProps();
+                $('shop-modal').classList.remove('hidden');
+                enqueueDialogue(R(passed ? UST.clear : UST.fail), {
+                    pitch: 0.62,
+                    rate: 0.88,
+                    gender: 'male',
+                    voiceSeed: 6,
+                    baseFreq: 135,
+                    waveType: 'triangle',
+                    syllableMs: 140,
+                    spot: -1
+                });
+            }
+
+            function nextDay() {
+                $('shop-modal').classList.add('hidden');
+                beginDay();
+            }
+
+            function resetSave() {
+                try {
+                    if (window.localStorage) window.localStorage.removeItem(SAVE_KEY);
+                } catch (e) {}
+                S = defaultSave();
+                resetSlots();
+                updateUI();
+                renderCounter();
+                sync3DProps();
+                toast('Progress Reset Ho Gaya!');
+            }
+
+            /* Bind Reliable Click & Touch Handlers */
+            function bindActionButton(el, fn) {
+                if (!el) return;
+                let lastFire = 0;
+                const trigger = e => {
+                    const now = Date.now();
+                    if (now - lastFire < 220) return;
+                    lastFire = now;
+                    if (e && e.cancelable && e.type === 'touchend') e.preventDefault();
+                    fn(e);
+                };
+                el.addEventListener('click', trigger);
+                el.addEventListener('touchend', trigger, { passive: false });
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                resetSlots();
+                renderCounter();
+                updateUI();
+                initThreeScene();
+
+                bindActionButton($('start-btn'), startGame);
+                bindActionButton($('reset-btn'), resetSave);
+                bindActionButton($('next-day-btn'), nextDay);
+                bindActionButton($('cam-btn'), cycleCamera);
+                bindActionButton($('voice-btn'), toggleVoice);
+                bindActionButton($('sound-btn'), toggleSound);
+
+                // Event delegation for dynamic counter & shop buttons
+                document.addEventListener('click', e => {
+                    const target = e.target.closest ? e.target.closest('button') : null;
+                    if (!target) return;
+                    if (target.dataset.cookItem) cook(target.dataset.cookItem);
+                    else if (target.dataset.serveItem) serve(target.dataset.serveItem, Number(target.dataset.serveSlot));
+                    else if (target.dataset.buyItem) buyItem(target.dataset.buyItem);
+                    else if (target.dataset.buyEq) buyEq(target.dataset.buyEq);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
